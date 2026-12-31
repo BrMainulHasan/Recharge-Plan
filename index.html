@@ -3098,6 +3098,8 @@
         var clone = buildExportClone();
         wrapper.appendChild(clone);
         document.body.appendChild(wrapper);
+        await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
+        ;
 
         var measuredH = clone.scrollHeight;
         if (measuredH > 1112) {
