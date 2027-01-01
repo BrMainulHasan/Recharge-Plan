@@ -2590,8 +2590,10 @@
         }
       });
 
-      window.addEventListener('scroll', function () {
-        if (!planDropdown.classList.contains('hidden')) closePlanDropdown();
+            window.addEventListener('scroll', function (e) {
+        if (!planDropdown.classList.contains('hidden') && !planDropdown.contains(e.target)) {
+          closePlanDropdown();
+        }
       }, true);
 
       // ================= RENDER ITEMS TABLE =================
