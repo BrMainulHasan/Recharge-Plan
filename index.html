@@ -2546,7 +2546,7 @@
         activePlanRowId = null;
       }
 
-      planDropdownList.addEventListener('click', function (e) {
+      planDropdownList.addEventListener('touchstart', function (e) {
         console.log('Dropdown clicked', e.target);
         var delBtn = e.target.closest('button[data-delete-plan]');
         if (delBtn) {
