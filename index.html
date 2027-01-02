@@ -2547,25 +2547,12 @@
         activePlanRowId = null;
       }
 
-      planDropdownList.addEventListener('click', function (e) {
-        var delBtn = e.target.closest('button[data-delete-plan]');
-        if (delBtn) {
-          e.stopPropagation();
-          if (currentRole !== 'admin') return;
-          var id = delBtn.dataset.deletePlan;
-          savedPlans = savedPlans.filter(function (p) { return p.id !== id; });
-          saveJson(LS_PLANS_KEY, savedPlans);
-          renderPlanDropdown('');
-          syncActionToCloud({ action: 'deletePlan', id: id });
-          showToast('Saved plan deleted');
-          return;
-        }
-        var row = e.target.closest('[data-plan-id]');
-        if (!row || !row.dataset || row.dataset.planId == null) return;
-        var preset = savedPlans.find(function (p) { return p.id === row.dataset.planId; });
+      function selectPlanById(planId) {
+        var preset = savedPlans.find(function (p) { return String(p.id) === String(planId); });
         if (!preset) return;
 
-        var targetItem = items.find(function (x) { return x.id === activePlanRowId; });
+        var rowId = activePlanRowId != null ? activePlanRowId : (items.length ? items[0].id : null);
+        var targetItem = items.find(function (x) { return x.id === rowId; });
         if (!targetItem) return;
 
         targetItem.plan = preset.plan;
@@ -2580,6 +2567,28 @@
         closePlanDropdown();
         renderItems();
         showToast('Plan loaded: ' + preset.plan);
+      }
+
+      planDropdownList.addEventListener('pointerdown', function (e) {
+        e.stopPropagation();
+      });
+
+      planDropdownList.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var delBtn = e.target.closest('button[data-delete-plan]');
+        if (delBtn) {
+          if (currentRole !== 'admin') return;
+          var id = delBtn.dataset.deletePlan;
+          savedPlans = savedPlans.filter(function (p) { return String(p.id) !== String(id); });
+          saveJson(LS_PLANS_KEY, savedPlans);
+          renderPlanDropdown('');
+          syncActionToCloud({ action: 'deletePlan', id: id });
+          showToast('Saved plan deleted');
+          return;
+        }
+        var row = e.target.closest('[data-plan-id]');
+        if (!row || !row.dataset || row.dataset.planId == null) return;
+        selectPlanById(row.dataset.planId);
       });
 
       document.addEventListener('click', function (e) {
@@ -2591,9 +2600,9 @@
         }
       });
 
-            window.addEventListener('scroll', function (e) {
-        if (!planDropdown.classList.contains('hidden') && !planDropdown.contains(e.target)) {
-          closePlanDropdown();
+      window.addEventListener('scroll', function (e) {
+        if (!planDropdown.classList.contains('hidden') && e.target !== document && !planDropdown.contains(e.target)) {
+          return;
         }
       }, true);
 
