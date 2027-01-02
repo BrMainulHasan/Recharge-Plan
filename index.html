@@ -2560,7 +2560,7 @@
           return;
         }
         var row = e.target.closest('[data-plan-id]');
-        if (!row || activePlanRowId == null) return;
+        if (!row || dataset.planId == null) return;
         var preset = savedPlans.find(function (p) { return p.id === row.dataset.planId; });
         if (!preset) return;
 
