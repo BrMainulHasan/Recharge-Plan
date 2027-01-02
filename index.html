@@ -2519,8 +2519,8 @@
               '<div class="picker-sub">' + escapeHtml(p.description || 'No description') + '</div>' +
               '<div class="picker-meta">Rate ₹' + r + ' • GST ' + g + '%' + (add > 0 ? ' • Add ₹' + add : '') + (disc > 0 ? ' • Disc ₹' + disc : '') + '</div>' +
             '</div>' + delHtml;
-          
-          planDropdownList.style.display='none';
+          planDropdownList.appendChild(row);
+
         });
       }
 
@@ -2547,8 +2547,7 @@
         activePlanRowId = null;
       }
 
-      planDropdownList.addEventListener('touchstart', function (e) {
-        console.log('Dropdown clicked', e.target);
+      planDropdownList.addEventListener('click', function (e) {
         var delBtn = e.target.closest('button[data-delete-plan]');
         if (delBtn) {
           e.stopPropagation();
@@ -2562,7 +2561,7 @@
           return;
         }
         var row = e.target.closest('[data-plan-id]');
-        if (!row || dataset.planId == null) return;
+        if (!row || !row.dataset || row.dataset.planId == null) return;
         var preset = savedPlans.find(function (p) { return p.id === row.dataset.planId; });
         if (!preset) return;
 
@@ -2580,7 +2579,7 @@
 
         closePlanDropdown();
         renderItems();
-        showToast('Plan loaded: ' + preset.plan);console.log(preset);
+        showToast('Plan loaded: ' + preset.plan);
       });
 
       document.addEventListener('click', function (e) {
@@ -3086,7 +3085,7 @@
           image: { type: 'jpeg', quality: 0.98 },
           html2canvas: { scale: 2, useCORS: true, logging: false, width: 794, height: 1112, windowWidth: 794 },
           jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: 'lagacy' }
+          pagebreak: { mode: 'legacy' }
         };
 
         try {
