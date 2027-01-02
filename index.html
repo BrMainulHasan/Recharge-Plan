@@ -2520,6 +2520,10 @@
               '<div class="picker-meta">Rate ₹' + r + ' • GST ' + g + '%' + (add > 0 ? ' • Add ₹' + add : '') + (disc > 0 ? ' • Disc ₹' + disc : '') + '</div>' +
             '</div>' + delHtml;
           planDropdownList.appendChild(row);
+          row.addEventListener('click',function(e));
+          const plan =plans.find(p =>p.id==row.dataset.planid);
+          document.getElimentById('your-field-id').value=plan.plan;
+          planDropdownList.style.display='none';
         });
       }
 
